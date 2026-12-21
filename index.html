@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rinja Café | South Indian Café, Wave City</title>
+<meta name="description" content="Rinja Café – crispy dosas, soft idlis, medu vada, parathas, North Indian curries, filter coffee and shakes. Free home delivery, no minimum order. UGF 19, Karyan Street Walk, Wave City.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#16110c; --bg2:#1f1812; --card:#261d15; --gold:#e8b04b; --gold2:#f5cd7a;
+    --cream:#f6ead4; --text:#eadfcb; --muted:#b5a68c; --leaf:#3f8f3a; --red:#c8352b;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .container{width:min(1150px,92%);margin:auto}
+  h1,h2,h3{font-family:'Playfair Display',serif;color:var(--cream);line-height:1.2}
+  .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.2em;font-size:.78rem;font-weight:600}
+  section{padding:90px 0}
+  .section-head{text-align:center;margin-bottom:48px}
+  .section-head h2{font-size:clamp(2rem,4vw,2.8rem);margin:.4rem 0}
+  .section-head p{color:var(--muted);max-width:600px;margin:auto}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.6rem;border-radius:999px;font-weight:600;font-size:.95rem;transition:.25s;cursor:pointer;border:2px solid transparent}
+  .btn-gold{background:var(--gold);color:#1a120a}
+  .btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+  .btn-outline{border-color:var(--gold);color:var(--gold)}
+  .btn-outline:hover{background:var(--gold);color:#1a120a}
+
+  /* NAV */
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s;padding:18px 0}
+  nav.scrolled{background:rgba(22,17,12,.95);backdrop-filter:blur(8px);padding:10px 0;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+  nav .container{display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:var(--cream)}
+  .logo span{color:var(--gold);font-style:italic}
+  .nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+  .nav-links a{font-size:.92rem;color:var(--text);transition:.2s}
+  .nav-links a:hover{color:var(--gold)}
+  .menu-toggle{display:none;background:none;border:0;color:var(--cream);font-size:1.8rem;cursor:pointer}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+    background:linear-gradient(90deg,rgba(22,17,12,.97) 0%,rgba(22,17,12,.85) 45%,rgba(22,17,12,.35) 100%),url('images/benne-dosa.jpg') right center/cover no-repeat}
+  .hero-content{max-width:620px;padding-top:60px}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);margin:1rem 0}
+  .hero h1 em{color:var(--gold);font-style:italic}
+  .hero p{color:var(--muted);font-size:1.1rem;margin-bottom:2rem}
+  .hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+  .badge-row{display:flex;gap:1.5rem;margin-top:2.5rem;flex-wrap:wrap}
+  .badge{display:flex;align-items:center;gap:.6rem;font-size:.9rem;color:var(--cream)}
+  .badge i{width:38px;height:38px;border-radius:50%;background:rgba(232,176,75,.15);display:grid;place-items:center;font-style:normal}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .about-img{border-radius:var(--radius);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5);aspect-ratio:4/5}
+  .about-img img{width:100%;height:100%;object-fit:cover}
+  .about h2{font-size:clamp(2rem,4vw,2.6rem);margin:.5rem 0 1.2rem}
+  .about p{color:var(--muted);margin-bottom:1rem}
+  .features{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.8rem}
+  .feature{background:var(--card);padding:1.1rem;border-radius:12px;border-left:3px solid var(--gold)}
+  .feature strong{display:block;color:var(--cream);font-size:.98rem}
+  .feature span{color:var(--muted);font-size:.85rem}
+
+  /* SPECIALS */
+  .specials{background:var(--bg2)}
+  .special-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+  .special{background:var(--card);border-radius:var(--radius);overflow:hidden;transition:.3s}
+  .special:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .special .img{aspect-ratio:1;overflow:hidden}
+  .special img{width:100%;height:100%;object-fit:cover;transition:.5s}
+  .special:hover img{transform:scale(1.06)}
+  .special-body{padding:1.1rem 1.2rem 1.3rem;display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem}
+  .special h3{font-size:1.2rem}
+  .special p{color:var(--muted);font-size:.85rem}
+  .price{color:var(--gold);font-weight:600;white-space:nowrap;font-size:1.05rem}
+
+  /* MENU */
+  .tabs{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-bottom:40px}
+  .tab{background:transparent;border:1.5px solid #4a3a28;color:var(--text);padding:.65rem 1.4rem;border-radius:999px;font-family:inherit;font-size:.92rem;cursor:pointer;transition:.2s}
+  .tab:hover{border-color:var(--gold)}
+  .tab.active{background:var(--gold);border-color:var(--gold);color:#1a120a;font-weight:600}
+  .menu-panel{display:none;animation:fade .4s}
+  .menu-panel.active{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .menu-cat{background:var(--card);border-radius:var(--radius);padding:1.6rem 1.7rem;border:1px solid #3a2d20}
+  .menu-cat h3{font-size:1.35rem;color:var(--gold);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+  .menu-cat h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#5a4630,transparent)}
+  .item{display:flex;align-items:baseline;gap:.5rem;padding:.45rem 0}
+  .item .name{color:var(--cream)}
+  .item .name small{color:var(--muted);font-size:.78rem;margin-left:.3rem}
+  .item .dots{flex:1;border-bottom:1px dotted #5a4630;transform:translateY(-4px)}
+  .item .p{color:var(--gold);font-weight:600}
+  .hf-head{display:flex;justify-content:flex-end;gap:1rem;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.2rem}
+  .hf-head span,.item .hf{width:52px;text-align:right}
+  .item .hf{color:var(--gold);font-weight:600}
+  .menu-note{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+
+  /* GALLERY */
+  .gallery{background:var(--bg2)}
+  .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px}
+  .gallery-grid a{border-radius:12px;overflow:hidden;position:relative}
+  .gallery-grid img{width:100%;height:100%;object-fit:cover;transition:.5s}
+  .gallery-grid a:hover img{transform:scale(1.07)}
+  .g-tall{grid-row:span 2}
+  .g-wide{grid-column:span 2}
+  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:20px;cursor:zoom-out}
+  .lightbox.open{display:flex}
+  .lightbox img{max-height:90vh;max-width:95vw;border-radius:10px}
+
+  /* ORDER */
+  .order-box{background:linear-gradient(135deg,#7a1f17,#c8352b);border-radius:24px;padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+  .order-box::before{content:"🛵";position:absolute;font-size:16rem;right:-30px;bottom:-70px;opacity:.12}
+  .order-box h2{font-size:clamp(2rem,4vw,2.8rem);color:#fff}
+  .order-box h2 em{color:var(--gold2)}
+  .order-box p{color:#ffe3dc;margin:.8rem 0 0}
+  .order-buttons{display:flex;flex-direction:column;gap:14px;position:relative}
+  .order-btn{display:flex;align-items:center;justify-content:center;gap:.6rem;padding:1rem;border-radius:12px;font-weight:600;font-size:1.05rem;transition:.25s}
+  .order-btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(0,0,0,.3)}
+  .zomato{background:#fff;color:#e23744}
+  .swiggy{background:#fff;color:#fc8019}
+  .wa{background:#25d366;color:#fff}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}
+  .contact-card{background:var(--card);border-radius:var(--radius);padding:2.2rem;border:1px solid #3a2d20}
+  .contact-item{display:flex;gap:1rem;margin-bottom:1.6rem}
+  .contact-item .ic{width:48px;height:48px;flex:none;border-radius:12px;background:rgba(232,176,75,.12);display:grid;place-items:center;font-size:1.3rem}
+  .contact-item h4{color:var(--cream);font-weight:600;margin-bottom:.2rem}
+  .contact-item p,.contact-item a{color:var(--muted)}
+  .contact-item a:hover{color:var(--gold)}
+  .store-img{border-radius:var(--radius);overflow:hidden;min-height:380px}
+  .store-img img{width:100%;height:100%;object-fit:cover}
+
+  footer{background:#0f0b07;padding:40px 0;text-align:center;color:var(--muted);font-size:.88rem}
+  footer .logo{font-size:1.5rem;margin-bottom:.5rem;display:inline-block}
+
+  .float-wa{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:60;transition:.25s}
+  .float-wa:hover{transform:scale(1.08)}
+  .float-wa svg{width:30px;height:30px;fill:#fff}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:.8s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .nav-links{position:fixed;inset:64px 0 auto 0;background:rgba(22,17,12,.98);flex-direction:column;padding:1.5rem 0;gap:1.2rem;display:none}
+    .nav-links.open{display:flex}
+    .menu-toggle{display:block}
+    .about-grid,.contact-grid,.order-box{grid-template-columns:1fr}
+    .order-box{padding:36px 26px}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
+    .g-wide{grid-column:span 2}
+    .hero{background:linear-gradient(180deg,rgba(22,17,12,.75),rgba(22,17,12,.95)),url('images/benne-dosa.jpg') center/cover}
+    section{padding:70px 0}
+    .menu-panel.active{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a href="#home" class="logo">Rinja <span>Café</span></a>
+    <button class="menu-toggle" aria-label="Open menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#specials">Specials</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#order" class="btn btn-gold" style="padding:.55rem 1.2rem">Order Now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <span class="eyebrow">South Indian Café · Wave City</span>
+      <h1>Crispy dosas, <em>soft idlis</em> &amp; a hot filter coffee.</h1>
+      <p>Authentic South Indian favourites served on banana leaf, alongside hearty North Indian parathas, curries and thick shakes.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-gold">View Menu</a>
+        <a href="tel:+918799783940" class="btn btn-outline">📞 Call 87997 83940</a>
+      </div>
+      <div class="badge-row">
+        <div class="badge"><i>🛵</i> Free home delivery</div>
+        <div class="badge"><i>✅</i> No minimum order</div>
+        <div class="badge"><i>🍃</i> Served on banana leaf</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-img reveal"><img src="images/idli.jpg" alt="Soft idlis on banana leaf with coconut and tomato chutney"></div>
+    <div class="reveal">
+      <span class="eyebrow">Welcome to Rinja</span>
+      <h2>A taste of the South, right in Wave City</h2>
+      <p>At Rinja Café we bring you the comfort of a traditional South Indian tiffin: golden benne dosas topped with butter, fluffy idlis, crunchy medu vadas and fresh coconut chutney with piping-hot sambar.</p>
+      <p>Craving something North Indian? Try our stuffed parathas, chole bhature, dal makhani and paneer curries, finished with a thick shake or a cup of adarak wali chai.</p>
+      <div class="features">
+        <div class="feature"><strong>South Indian</strong><span>Dosa, idli, vada, uttapam</span></div>
+        <div class="feature"><strong>North Indian</strong><span>Parathas, curries, rice</span></div>
+        <div class="feature"><strong>Beverages</strong><span>Filter coffee, chai, shakes</span></div>
+        <div class="feature"><strong>Delivery</strong><span>Free, no minimum order</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALS -->
+<section class="specials" id="specials">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Most loved</span>
+      <h2>Our Specialities</h2>
+      <p>Freshly made, every single plate.</p>
+    </div>
+    <div class="special-grid">
+      <div class="special reveal"><div class="img"><img src="images/benne-dosa.jpg" alt="Benne dosa"></div>
+        <div class="special-body"><div><h3>Benne Dosa</h3><p>Golden, buttery and crisp</p></div><span class="price">₹140</span></div></div>
+      <div class="special reveal"><div class="img"><img src="images/medu-vada.jpg" alt="Medu vada"></div>
+        <div class="special-body"><div><h3>Medu Vada</h3><p>2 pcs with sambar &amp; chutney</p></div><span class="price">₹100</span></div></div>
+      <div class="special reveal"><div class="img"><img src="images/idli.jpg" alt="Idli sambar"></div>
+        <div class="special-body"><div><h3>Idli Sambar</h3><p>2 pcs, soft &amp; fluffy</p></div><span class="price">₹80</span></div></div>
+      <div class="special reveal"><div class="img"><img src="images/chole-bhature.jpg" alt="Chole bhature"></div>
+        <div class="special-body"><div><h3>Chole Bhature</h3><p>2 pcs with pickle &amp; onion</p></div><span class="price">₹100</span></div></div>
+      <div class="special reveal"><div class="img"><img src="images/paratha.jpg" alt="Paratha with curd"></div>
+        <div class="special-body"><div><h3>Aloo Paratha</h3><p>With curd, pickle &amp; onion</p></div><span class="price">₹60</span></div></div>
+      <div class="special reveal"><div class="img"><img src="images/poori-sabzi.jpg" alt="Poori sabzi"></div>
+        <div class="special-body"><div><h3>Poori Sabzi</h3><p>4 pcs with aloo sabzi</p></div><span class="price">₹99</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">What we serve</span>
+      <h2>Our Menu</h2>
+      <p>All prices in Indian Rupees (₹).</p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="south">South Indian</button>
+      <button class="tab" data-tab="north">North Indian</button>
+      <button class="tab" data-tab="bev">Beverages &amp; Snacks</button>
+      <button class="tab" data-tab="shakes">Shakes</button>
+    </div>
+
+    <!-- South Indian -->
+    <div class="menu-panel active" id="south">
+      <div class="menu-cat">
+        <h3>Dosa</h3>
+        <div class="item"><span class="name">Plain Dosa</span><span class="dots"></span><span class="p">₹80</span></div>
+        <div class="item"><span class="name">Masala Dosa</span><span class="dots"></span><span class="p">₹120</span></div>
+        <div class="item"><span class="name">Ghee Dosa</span><span class="dots"></span><span class="p">₹110</span></div>
+        <div class="item"><span class="name">Rawa Dosa</span><span class="dots"></span><span class="p">₹130</span></div>
+        <div class="item"><span class="name">Paneer Dosa</span><span class="dots"></span><span class="p">₹130</span></div>
+        <div class="item"><span class="name">Benne Dosa</span><span class="dots"></span><span class="p">₹140</span></div>
+      </div>
+      <div class="menu-cat">
+        <h3>Idli</h3>
+        <div class="item"><span class="name">Idli Sambar<small>2 pcs</small></span><span class="dots"></span><span class="p">₹80</span></div>
+        <div class="item"><span class="name">Podi Idli</span><span class="dots"></span><span class="p">₹100</span></div>
+        <div class="item"><span class="name">Button Idli</span><span class="dots"></span><span class="p">₹110</span></div>
+        <div class="item"><span class="name">Rinja Special Idli</span><span class="dots"></span><span class="p">₹120</span></div>
+      </div>
+      <div class="menu-cat">
+        <h3>Vada</h3>
+        <div class="item"><span class="name">Medu Vada<small>2 pcs</small></span><span class="dots"></span><span class="p">₹100</span></div>
+        <div class="item"><span class="name">Urad Dal Vada<small>2 pcs</small></span><span class="dots"></span><span class="p">₹60</span></div>
+      </div>
+      <div class="menu-cat">
+        <h3>Uttapam &amp; Rice</h3>
+        <div class="item"><span class="name">Uttapam Plain</span><span class="dots"></span><span class="p">₹100</span></div>
+        <div class="item"><span class="name">Masala Uttapam</span><span class="dots"></span><span class="p">₹120</span></div>
+        <div class="item"><span class="name">Onion Uttapam</span><span class="dots"></span><span class="p">₹110</span></div>
+        <div class="item"><span class="name">Lemon Rice</span><span class="dots"></span><span class="p">₹100</span></div>
+      </div>
+    </div>
+
+    <!-- North Indian -->
+    <div class="menu-panel" id="north">
+      <div class="menu-cat">
+        <h3>Parathas</h3>
+        <div class="item"><span class="name">Aloo Paratha</span><span class="dots"></span><span class="p">₹60</span></div>
+        <div class="item"><span class="name">Aloo Pyaz Paratha</span><span class="dots"></span><span class="p">₹60</span></div>
+        <div class="item"><span class="name">Paneer Paratha</span><span class="dots"></span><span class="p">₹80</span></div>
+        <div class="item"><span class="name">Gobhi Paratha</span><span class="dots"></span><span class="p">₹70</span></div>
+        <div class="item"><span class="name">Mooli Paratha</span><span class="dots"></span><span class="p">₹60</span></div>
+        <div class="item"><span class="name">Lachha Paratha</span><span class="dots"></span><span class="p">₹60</span></div>
+      </div>
+      <div class="menu-cat">
+        <h3>Poori &amp; Rice</h3>
+        <div class="item"><span class="name">Chole Bhature<small>2 pcs</small></span><span class="dots"></span><span class="p">₹100</span></div>
+        <div class="item"><span class="name">Poori Sabzi<small>4 pcs</small></span><span class="dots"></span><span class="p">₹99</span></div>
+        <div class="item"><span class="name">Jeera Rice</span><span class="dots"></span><span class="p">₹60</span></div>
+        <div class="item"><span class="name">Matar Rice</span><span class="dots"></span><span class="p">₹60</span></div>
+        <div class="item"><span class="name">Plain Rice</span><span class="dots"></span><span class="p">₹50</span></div>
+        <div class="item"><span class="name">Chole Chawal</span><span class="dots"></span><span class="p">₹70</span></div>
+      </div>
+      <div class="menu-cat" style="grid-column:1/-1">
+        <h3>Main Course</h3>
+        <div class="hf-head"><span>Half</span><span>Full</span></div>
+        <div class="item"><span class="name">Master Ji Ki Dal Makhani</span><span class="dots"></span><span class="hf">₹159</span><span class="hf">₹249</span></div>
+        <div class="item"><span class="name">Dal Fry</span><span class="dots"></span><span class="hf">₹119</span><span class="hf">₹199</span></div>
+        <div class="item"><span class="name">Dal Tadka</span><span class="dots"></span><span class="hf">₹119</span><span class="hf">₹199</span></div>
+        <div class="item"><span class="name">Paneer Butter Masala</span><span class="dots"></span><span class="hf">₹249</span><span class="hf">₹349</span></div>
+        <div class="item"><span class="name">Shahi Paneer</span><span class="dots"></span><span class="hf">₹249</span><span class="hf">₹349</span></div>
+        <div class="item"><span class="name">Matar Paneer</span><span class="dots"></span><span class="hf">₹249</span><span class="hf">₹349</span></div>
+        <div class="item"><span class="name">Kadhai Paneer</span><span class="dots"></span><span class="hf">₹249</span><span class="hf">₹349</span></div>
+        <div class="item"><span class="name">Chilli Paneer</span><span class="dots"></span><span class="hf"></span><span class="hf">₹150</span></div>
+      </div>
+    </div>
+
+    <!-- Beverages -->
+    <div class="menu-panel" id="bev">
+      <div class="menu-cat">
+        <h3>Hot Beverages</h3>
+        <div class="item"><span class="name">Filter Coffee</span><span class="dots"></span><span class="p">₹60</span></div>
+        <div class="item"><span class="name">Cappuccino</span><span class="dots"></span><span class="p">₹100</span></div>
+        <div class="item"><span class="name">Latte</span><span class="dots"></span><span class="p">₹99</span></div>
+        <div class="item"><span class="name">Americano</span><span class="dots"></span><span class="p">₹100</span></div>
+        <div class="item"><span class="name">Black Tea</span><span class="dots"></span><span class="p">₹30</span></div>
+        <div class="item"><span class="name">Green Tea</span><span class="dots"></span><span class="p">₹50</span></div>
+        <div class="item"><span class="name">Adarak Wali Chai</span><span class="dots"></span><span class="p">₹20</span></div>
+        <div class="item"><span class="name">Hot Chocolate</span><span class="dots"></span><span class="p">₹100</span></div>
+      </div>
+      <div class="menu-cat">
+        <h3>Snacks</h3>
+        <div class="item"><span class="name">French Fries</span><span class="dots"></span><span class="p">₹100</span></div>
+        <div class="item"><span class="name">Masala Papad<small>2 pcs</small></span><span class="dots"></span><span class="p">₹60</span></div>
+        <div class="item"><span class="name">Rasam with Papad</span><span class="dots"></span><span class="p">₹60</span></div>
+      </div>
+    </div>
+
+    <!-- Shakes -->
+    <div class="menu-panel" id="shakes">
+      <div class="menu-cat">
+        <h3>Shakes</h3>
+        <div class="item"><span class="name">KitKat Shake</span><span class="dots"></span><span class="p">₹120</span></div>
+        <div class="item"><span class="name">Milk Shake</span><span class="dots"></span><span class="p">₹100</span></div>
+        <div class="item"><span class="name">Chocolate Shake</span><span class="dots"></span><span class="p">₹120</span></div>
+        <div class="item"><span class="name">Oreo Shake</span><span class="dots"></span><span class="p">₹120</span></div>
+        <div class="item"><span class="name">Strawberry Shake</span><span class="dots"></span><span class="p">₹100</span></div>
+      </div>
+    </div>
+
+    <p class="menu-note">Prefer the printed menu? View the <a href="images/menu-south-indian.jpg" target="_blank" style="color:var(--gold)">South Indian</a> and <a href="images/menu-north-indian.jpg" target="_blank" style="color:var(--gold)">North Indian</a> menu cards.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Fresh from our kitchen</span>
+      <h2>Gallery</h2>
+    </div>
+    <div class="gallery-grid">
+      <a href="images/benne-dosa.jpg" class="g-wide g-tall"><img src="images/benne-dosa.jpg" alt="Benne dosa"></a>
+      <a href="images/medu-vada.jpg" class="g-tall"><img src="images/medu-vada.jpg" alt="Medu vada"></a>
+      <a href="images/idli.jpg"><img src="images/idli.jpg" alt="Idli"></a>
+      <a href="images/poori-sabzi.jpg"><img src="images/poori-sabzi.jpg" alt="Poori sabzi"></a>
+      <a href="images/plain-dosa.jpg" class="g-wide"><img src="images/plain-dosa.jpg" alt="Plain dosa"></a>
+      <a href="images/chole-bhature.jpg"><img src="images/chole-bhature.jpg" alt="Chole bhature"></a>
+      <a href="images/paratha.jpg"><img src="images/paratha.jpg" alt="Paratha"></a>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order">
+  <div class="container">
+    <div class="order-box reveal">
+      <div>
+        <span class="eyebrow" style="color:#ffd9a0">Hungry?</span>
+        <h2>Free Home Delivery, <em>No Minimum Order</em></h2>
+        <p>Order directly on WhatsApp or call us. You can also find us on Zomato and Swiggy.</p>
+      </div>
+      <div class="order-buttons">
+        <a class="order-btn wa" href="https://wa.me/918799783940?text=Hi%20Rinja%20Caf%C3%A9%2C%20I%27d%20like%20to%20place%20an%20order" target="_blank" rel="noopener">💬 Order on WhatsApp</a>
+        <a class="order-btn zomato" href="https://www.zomato.com" target="_blank" rel="noopener">Order on Zomato</a>
+        <a class="order-btn swiggy" href="https://www.swiggy.com" target="_blank" rel="noopener">Order on Swiggy</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-top:20px">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Visit us</span>
+      <h2>Find Rinja Café</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="contact-item"><div class="ic">📍</div><div><h4>Address</h4><p>UGF 19, Karyan Street Walk,<br>Wave City</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Rinja+Cafe+Karyan+Street+Walk+Wave+City" target="_blank" rel="noopener" style="color:var(--gold);font-size:.9rem">Get directions →</a></div></div>
+        <div class="contact-item"><div class="ic">📞</div><div><h4>Call / WhatsApp</h4><a href="tel:+918799783940">+91 87997 83940</a></div></div>
+        <div class="contact-item"><div class="ic">🛵</div><div><h4>Delivery</h4><p>Free home delivery · No minimum order</p></div></div>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.5rem">
+          <a href="tel:+918799783940" class="btn btn-gold">Call Now</a>
+          <a href="https://wa.me/918799783940" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp</a>
+        </div>
+      </div>
+      <div class="store-img reveal"><img src="images/storefront.jpg" alt="Rinja South Indian Cafe storefront"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <a href="#home" class="logo">Rinja <span>Café</span></a>
+    <p>South Indian Café · UGF 19, Karyan Street Walk, Wave City · +91 87997 83940</p>
+    <p style="margin-top:.6rem;font-size:.8rem">© <span id="yr"></span> Rinja Café. All rights reserved.</p>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/918799783940" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6.1C4.9 9.8 9.9 4.9 16 4.9s11.1 4.9 11.1 10.9S22.1 26.4 16 26.4zm6.1-8.1c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 2.9 1.1 3.5.9 4.1.9.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.7-.5z"/></svg>
+</a>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40));
+
+  document.querySelectorAll('.nav-links a').forEach(a =>
+    a.addEventListener('click', () => document.querySelector('.nav-links').classList.remove('open')));
+
+  document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  }));
+
+  const lb = document.getElementById('lightbox');
+  document.querySelectorAll('.gallery-grid a').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); lb.querySelector('img').src = a.href; lb.classList.add('open');
+  }));
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
